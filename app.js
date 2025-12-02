@@ -22,7 +22,6 @@ function getCurrentDate() {
     };
 }
 
-// --- FUNGSI YANG DIUBAH ---
 function renderTasks() {
     listEl.innerHTML = "";
 
@@ -43,7 +42,7 @@ function renderTasks() {
         inputTask.readOnly = true; 
         inputTask.className = "task-text-input";
         
-        // 2. Elemen Tanggal (diposisikan di bawah input)
+        // 2. Elemen Tanggal 
         const dateDisplay = document.createElement("span");
         dateDisplay.style.fontSize = "0.8em";
         dateDisplay.style.color = "#666";
@@ -52,7 +51,7 @@ function renderTasks() {
         dateDisplay.style.textAlign = "left"; // Rata kiri
         dateDisplay.textContent = task.date ? task.date.formatted : getCurrentDate().formatted;
         
-        // 3. Kontainer untuk Tombol (tetap di paling bawah)
+        // 3. Kontainer untuk Tombol
         const buttonContainer = document.createElement("div");
         buttonContainer.style.display = "flex";
         buttonContainer.style.justifyContent = "flex-end";
@@ -137,7 +136,7 @@ if (btnClear) {
     btnClear.addEventListener("click", clearTasks);
 }
 
-// Kompatibilitas untuk data versi lama (jika ada)
+// Kompatibilitas untuk data versi lama
 if (tasks.length > 0 && typeof tasks[0] === 'string') {
     tasks = tasks.map(taskText => ({
         text: taskText,
@@ -145,5 +144,6 @@ if (tasks.length > 0 && typeof tasks[0] === 'string') {
     }));
     saveTasks();
 }
+
 
 renderTasks();
